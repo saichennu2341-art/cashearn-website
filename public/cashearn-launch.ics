@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CashEarn//Android launch//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:android-launch-20270115@cashearn.co.in
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:CashEarn planned Android launch
+DESCRIPTION:Check the CashEarn website for availability in India.
+URL:https://www.cashearn.co.in/#availability
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
