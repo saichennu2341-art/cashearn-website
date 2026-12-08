@@ -1,24 +1,42 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-
+import Policy from "../policy";
 export const metadata: Metadata = {
-  title: "Privacy information | CashEarn",
-  description: "The current privacy policy status for the CashEarn private Android preview.",
+  title: "Privacy information",
+  description:
+    "How CashEarn handles information during private Android testing and how testers can request help or deletion.",
   alternates: { canonical: "/privacy" },
 };
-
-export default function PrivacyPage() {
+export default function Privacy() {
   return (
-    <main className="mx-auto min-h-screen w-full max-w-3xl px-5 py-16 lg:px-8">
-      <Link href="/" className="font-bold text-violet-700 hover:text-violet-900">← Back to CashEarn</Link>
-      <p className="mt-12 text-sm font-bold uppercase tracking-[0.16em] text-violet-700">Pre-release status</p>
-      <h1 className="mt-3 text-4xl font-black tracking-tight">Privacy information</h1>
-      <p className="mt-6 leading-8 text-slate-600">CashEarn is in private Android testing. This page is a status notice, not the final customer privacy policy.</p>
-      <section className="mt-10 rounded-3xl border border-violet-100 bg-[#faf9ff] p-6 leading-8 text-slate-700">
-        <h2 className="text-xl font-bold text-slate-900">Before public launch</h2>
-        <p className="mt-3">A complete policy will identify the data collected, the reasons for processing, retention periods, service providers, user rights, deletion process and verified support contact. Those details have not been approved for public release yet.</p>
-        <p className="mt-4">The private test build uses Supabase for account and app data. Production provider configuration and customer-facing policies must be completed before public registration.</p>
-      </section>
-    </main>
+    <Policy
+      title="Privacy information"
+      intro="This notice describes the website and the private Android test. CashEarn is intended for adults aged 18 and over."
+      sections={[
+        {
+          title: "Visiting this website",
+          text: "You can explore the demo screens and download the launch calendar without signing in or giving us your contact details. The website is hosted on Vercel.",
+        },
+        {
+          title: "Creating a test account",
+          text: "CashEarn uses Supabase for authentication, account records and private storage. Account records include your name, date of birth, email, phone number, member ID and verification status. MSG91 processes the contact details used to deliver verification codes.",
+        },
+        {
+          title: "Photo, device and network checks",
+          text: "With camera permission, registration captures a face photo and saves it in private storage accessible to authorized backend operators. Android handles fingerprint or device unlock on the phone. When enabled, the network check sends your connection IP address to ipapi.is to check for VPNs and proxies.",
+        },
+        {
+          title: "Tasks, rewards and payments",
+          text: "CashEarn stores submitted task references, reviews, referral relationships, rewards, withdrawal amounts, UPI IDs and payment references. The app uses these records to track activity and resolve disputes. Razorpay processes checkout details. Enter verification codes and payment details only in the relevant verification or checkout screen.",
+        },
+        {
+          title: "Correction or deletion",
+          text: "Signed-in testers can open Help & legal in the app to submit a privacy or deletion request. Choose “Privacy or data correction” or “Delete my account”, then check “Your requests” for a reply. The reference confirms receipt. Deletion requires review, including any pending transactions.",
+        },
+        {
+          title: "Retention and public launch",
+          text: "The operator still needs to confirm retention periods, backup expiry, provider deletion procedures and a support route accessible outside the app. The public policy will be updated before registration opens.",
+        },
+      ]}
+    />
   );
 }
